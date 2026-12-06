@@ -1,4 +1,4 @@
-# oliverlee.me
+# clarity31765.github.io
 
 개인 사이트 소스. HTML·CSS만으로 만든 정적 사이트라 빌드 과정이 없고, 외부 폰트·스크립트를 쓰지 않아 중국에서도 같은 방식으로 열립니다.
 
@@ -12,8 +12,9 @@ notes/detection-limits.html    예전 합본 글 주소 → 시리즈 1편으로
 notes/img/                     노트 그림 (SVG)
 assets/style.css               전체 스타일 (색·글꼴 토큰은 파일 맨 위)
 assets/favicon.svg             탭 아이콘
+assets/og-image.png            링크 공유 미리보기 이미지 (1200×627)
+tools/make_writing.py          writing/ 페이지 생성 (메인 페이지 #writing·#ai 섹션에서 만듦)
 404.html                       없는 주소로 들어왔을 때
-CNAME                          oliverlee.me 연결용 (지우지 말 것)
 .nojekyll                      GitHub의 Jekyll 변환을 끄는 빈 파일 (지우지 말 것)
 robots.txt, sitemap.xml        검색엔진용
 ```
@@ -38,45 +39,17 @@ robots.txt, sitemap.xml        검색엔진용
 4. **Settings → Pages** → Source에서 브랜치 **main**, 폴더 **/ (root)** → **Save**
 5. 최대 10분 뒤 `https://사용자명.github.io` 에서 열리는지 확인
 
-## 3. oliverlee.me 연결 (순서 중요)
+## 3. 도메인
 
-GitHub 공식 문서 권장 순서입니다. **DNS부터 바꾸지 마세요** — GitHub에 먼저 등록하지 않으면 남이 서브도메인을 가로챌 수 있습니다.
-
-**3-1. 도메인 소유 인증**
-1. GitHub 프로필 사진 → **Settings → Pages → Add a domain** → `oliverlee.me` 입력
-2. GitHub가 알려주는 **TXT 레코드**를 가비아 DNS에 추가
-   - 이름(호스트): `_github-pages-challenge-사용자명`
-   - 값: GitHub 화면에 나온 문자열
-3. 반영되면(즉시~24시간) **Verify** 클릭. 이 TXT 레코드는 **지우지 말고 유지**.
-
-**3-2. 저장소에 도메인 지정**
-- 저장소 **Settings → Pages → Custom domain**에 `oliverlee.me` 입력 → Save
-  (CNAME 파일이 이미 들어있어서 자동으로 채워져 있을 수도 있습니다.)
-
-**3-3. 가비아 DNS 레코드**
-
-| 타입 | 호스트 | 값 |
-|---|---|---|
-| A | @ | 185.199.108.153 |
-| A | @ | 185.199.109.153 |
-| A | @ | 185.199.110.153 |
-| A | @ | 185.199.111.153 |
-| CNAME | www | 사용자명.github.io. |
-
-- 가비아가 기본으로 넣어둔 A/CNAME 레코드(파킹 페이지 등)가 있으면 먼저 삭제.
-- `*` (와일드카드) 레코드는 만들지 마세요. 도메인 탈취 위험이 있다고 GitHub가 경고합니다.
-
-**3-4. HTTPS**
-- 연결 후 Settings → Pages의 **Enforce HTTPS** 체크 (활성화까지 최대 24시간).
+oliverlee.me는 다른 사람이 쓰는 블로그 주소로 확인되어 사용하지 않습니다(2026-12). 주소는 `https://clarity31765.github.io`로 유지합니다.
 
 ## 4. 올린 뒤 확인
 
-- [ ] `https://oliverlee.me` 와 `https://www.oliverlee.me` 둘 다 열림
+- [ ] `https://clarity31765.github.io` 와 `/ko/` 둘 다 열림
 - [ ] 휴대폰에서 열어 경력·글 목록이 한 줄로 쌓이는지
-- [ ] CV (PDF) 링크가 열리는지
 - [ ] 없는 주소(`/abc`)에서 404 페이지가 뜨는지
 - [ ] 중국에 있는 지인이나 헤드헌터에게 열리는지 한 번 확인 요청
-- [ ] LinkedIn 연락처 정보 → 웹사이트에 `https://oliverlee.me` 추가
+- [ ] LinkedIn 연락처 정보 → 웹사이트에 `https://clarity31765.github.io` 추가
 
 ## 5. 글 추가하는 법
 
@@ -84,6 +57,7 @@ GitHub 공식 문서 권장 순서입니다. **DNS부터 바꾸지 마세요** �
 2. `<title>`, `description`, `canonical`, 본문을 교체
 3. `index.html`의 `<ul class="posts">` 안에 `<li>` 하나를 복사해 날짜·제목·요약·링크 수정
 4. `sitemap.xml`에 `<url>` 한 줄 추가
+5. `python3 tools/make_writing.py .` 로 writing/ 페이지 다시 생성
 
 ## 6. 고쳐 쓰기
 

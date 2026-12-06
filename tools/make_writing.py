@@ -24,6 +24,7 @@ for k, c in cfg.items():
         m = re.search(r'(    <section id="%s" .*?</section>)' % sid, html, re.S)
         secs.append(m.group(1))
     body = "\n\n".join(secs)
+    body = re.sub(r'\n\s*<p class="all-writing">.*?</p>', '', body)
     # links: notes/ -> ../notes/ (en) ; ko page notes/ -> ../notes/ as well (ko/writing -> ko/notes)
     body = body.replace('href="notes/', 'href="../notes/')
     css = re.search(r'assets/style\.css\?v=(\d+)', html).group(1)
@@ -51,6 +52,11 @@ for k, c in cfg.items():
 <meta property="og:title" content="{c["h1"]}">
 <meta property="og:description" content="{c["desc"]}">
 <meta property="og:url" content="{BASE}{c["self_url"]}">
+<meta property="og:image" content="{BASE}/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Oliver Lee (이동춘) — Keeper of the Nines. Trace analysis and quality manager for semiconductor materials.">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <a class="skip" href="#content">{c["skip"]}</a>

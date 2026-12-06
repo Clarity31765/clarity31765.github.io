@@ -1,4 +1,4 @@
-/* oliverlee.me — one stylesheet, no external fonts or scripts (loads reliably from mainland China) */
+/* clarity31765.github.io — one stylesheet, no external fonts or scripts (loads reliably from mainland China) */
 
 :root {
   --bg: #0a0f17;          /* deep instrument-panel navy */
@@ -374,3 +374,5 @@ html[lang="ko"] .msms .ion.note { font-style: normal; }
 .prose pre code { padding: 0; background: none; font-size: 0.8125rem; }
 .prose hr { margin: 40px 0; border: 0; border-top: 1px solid var(--line); }
 .prose .callout + .callout { margin-top: -12px; }
+
+.all-writing { margin: 20px 0 0; font-size: var(--step--1); }
